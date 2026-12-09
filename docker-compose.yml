@@ -1,0 +1,12 @@
+services:
+  insider-game:
+    build: ./insider
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  undercover-game:
+    build: ./undercover
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
