@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE: ghcr.io/isaia91/insider-game
+  IMAGE: ghcr.io/isaia91/games-insider
 
 jobs:
   build-and-deploy:
