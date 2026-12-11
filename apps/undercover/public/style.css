@@ -190,10 +190,35 @@ html, body {
   margin: 0;
 }
 
+#setup-count-section,
+#setup-names-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#setup-names-section h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
 .solo-name-inputs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+}
+
+.name-input {
+  font-size: 1.1rem;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #2d2f3d;
+  background: #1b1d29;
+  color: #f0f0f5;
+}
+
+.name-input:focus {
+  outline: 2px solid #e67e22;
 }
 
 .vote-list li {
