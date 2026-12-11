@@ -1,15 +1,12 @@
-name: Build & Deploy Insider
+name: Build & Deploy
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'insider/**'
-      - '.github/workflows/deploy-insider.yml'
   workflow_dispatch:
 
 env:
-  IMAGE: ghcr.io/isaia91/games-insider
+  IMAGE: ghcr.io/isaia91/games
 
 jobs:
   build-and-deploy:
@@ -31,21 +28,20 @@ jobs:
       - name: Build & push image
         uses: docker/build-push-action@v6
         with:
-          context: ./insider
+          context: .
           push: true
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ github.sha }}
 
-      - name: Copy compose file to VPS
+      - name: Copy compose files to VPS
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          source: insider/docker-compose.prod.yml
-          target: ~/insider-game
-          strip_components: 1
+          source: docker-compose.prod.yml,Caddyfile
+          target: ~/games
 
       - name: Deploy on VPS
         uses: appleboy/ssh-action@v1.2.0
@@ -54,8 +50,17 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            cd ~/insider-game
+            set -e
+            # Arrête les anciens déploiements séparés (insider-game, undercover-game) s'ils tournent encore
+            for old in ~/insider-game ~/undercover-game; do
+              if [ -f "$old/docker-compose.prod.yml" ]; then
+                docker compose -f "$old/docker-compose.prod.yml" down --remove-orphans || true
+                mv "$old/docker-compose.prod.yml" "$old/docker-compose.prod.yml.old"
+              fi
+            done
+            cd ~/games
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
             docker compose -f docker-compose.prod.yml pull
-            docker compose -f docker-compose.prod.yml up -d
+            docker compose -f docker-compose.prod.yml up -d --remove-orphans
+            docker compose -f docker-compose.prod.yml exec -T caddy caddy reload --config /etc/caddy/Caddyfile
             docker image prune -f

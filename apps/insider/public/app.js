@@ -1,4 +1,4 @@
-const socket = io();
+const socket = io('/insider');
 
 const state = {
   mode: 'online', // 'online' | 'solo'
@@ -27,14 +27,18 @@ const screens = {
   soloVoteChoose: document.getElementById('screen-solo-vote-choose'),
 };
 
+let currentScreen = 'home';
+
 function showScreen(name) {
   Object.values(screens).forEach((el) => el.classList.add('hidden'));
   screens[name].classList.remove('hidden');
-  document.getElementById('btn-home').classList.toggle('hidden', name === 'home');
+  currentScreen = name;
+  document.getElementById('btn-home').textContent = name === 'home' ? '← Jeux' : '← Accueil';
 }
 
 document.getElementById('btn-home').addEventListener('click', () => {
-  location.reload();
+  if (currentScreen === 'home') location.href = '/';
+  else location.reload();
 });
 
 function showError(message) {
@@ -353,7 +357,7 @@ document.getElementById('btn-solo-mode').addEventListener('click', async () => {
   state.mode = 'solo';
   if (Object.keys(solo.categories).length === 0) {
     try {
-      const res = await fetch('/api/categories');
+      const res = await fetch('api/categories');
       solo.categories = await res.json();
     } catch (e) {
       showError('Impossible de charger les catégories.');

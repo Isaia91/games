@@ -5,9 +5,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
-COPY server ./server
+COPY server.js ./
 COPY public ./public
+COPY apps ./apps
 
 EXPOSE 3000
 
-CMD ["node", "server/index.js"]
+CMD ["node", "server.js"]

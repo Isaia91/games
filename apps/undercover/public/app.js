@@ -9,10 +9,13 @@ const screens = {
   results: document.getElementById('screen-results'),
 };
 
+let currentScreen = 'setup';
+
 function showScreen(name) {
   Object.values(screens).forEach((el) => el.classList.add('hidden'));
   screens[name].classList.remove('hidden');
-  document.getElementById('btn-home').classList.toggle('hidden', name === 'setup');
+  currentScreen = name;
+  document.getElementById('btn-home').textContent = name === 'setup' ? '← Jeux' : '← Accueil';
 }
 
 function showError(message) {
@@ -22,7 +25,10 @@ function showError(message) {
   setTimeout(() => banner.classList.add('hidden'), 4000);
 }
 
-document.getElementById('btn-home').addEventListener('click', () => location.reload());
+document.getElementById('btn-home').addEventListener('click', () => {
+  if (currentScreen === 'setup') location.href = '/';
+  else location.reload();
+});
 
 const game = {
   pairs: [],
@@ -38,7 +44,7 @@ const game = {
   pendingEliminatedIndex: null,
 };
 
-fetch('/api/pairs')
+fetch('api/pairs')
   .then((res) => res.json())
   .then((pairs) => {
     game.pairs = pairs;

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jeux entre amis</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="hub">
+    <h1>Jeux entre amis</h1>
+    <p class="subtitle">Choisis un jeu pour commencer.</p>
+
+    <form id="picker" class="card">
+      <label for="game-select">Jeu</label>
+      <select id="game-select" required>
+        <option value="" disabled selected>Chargement…</option>
+      </select>
+      <p id="game-description" class="description"></p>
+      <button type="submit" id="play" disabled>Jouer</button>
+    </form>
+  </main>
+
+  <script>
+    const select = document.getElementById('game-select');
+    const description = document.getElementById('game-description');
+    const play = document.getElementById('play');
+    let games = [];
+
+    function update() {
+      const game = games.find((g) => g.id === select.value);
+      description.textContent = game ? game.description : '';
+      play.disabled = !game;
+    }
+
+    fetch('/api/games')
+      .then((res) => res.json())
+      .then((list) => {
+        games = list;
+        select.innerHTML = '<option value="" disabled selected>Choisir un jeu…</option>' +
+          list.map((g) => `<option value="${g.id}">${g.name}</option>`).join('');
+        update();
+      })
+      .catch(() => {
+        select.innerHTML = '<option value="" disabled selected>Impossible de charger les jeux</option>';
+      });
+
+    select.addEventListener('change', update);
+    document.getElementById('picker').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (select.value) location.href = `/${select.value}/`;
+    });
+  </script>
+</body>
+</html>

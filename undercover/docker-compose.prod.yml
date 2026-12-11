@@ -1,6 +1,0 @@
-services:
-  undercover-game:
-    image: ghcr.io/isaia91/games-undercover:latest
-    ports:
-      - "3001:3000"
-    restart: unless-stopped

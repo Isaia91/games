@@ -1,0 +1,7 @@
+isaia-mp.nc {
+	reverse_proxy games:3000
+}
+
+www.isaia-mp.nc {
+	redir https://isaia-mp.nc{uri} permanent
+}
