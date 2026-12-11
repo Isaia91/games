@@ -202,11 +202,13 @@ html, body {
   gap: 10px;
 }
 
-.duration-btn {
+.duration-btn,
+.solo-duration-btn {
   flex: 1;
 }
 
-.duration-btn.active {
+.duration-btn.active,
+.solo-duration-btn.active {
   background: #6c5ce7;
   border-color: #6c5ce7;
 }
@@ -269,8 +271,40 @@ html, body {
   color: #e74c3c;
 }
 
+#host-controls,
+#master-launch-controls,
+#solo-count-section,
+#solo-names-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#host-controls .hint {
+  margin: 0;
+}
+
+#master-launch-controls h2,
+#solo-names-section h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
 .solo-name-inputs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+}
+
+.solo-name-input {
+  font-size: 1.1rem;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #2d2f3d;
+  background: #1b1d29;
+  color: #f0f0f5;
+}
+
+.solo-name-input:focus {
+  outline: 2px solid #6c5ce7;
 }
